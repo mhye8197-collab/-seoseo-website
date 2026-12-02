@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101713">
+  <title>徐書 — 느린 걸음으로 써 내려간 우리</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap');
+
+    :root {
+      --bg: #101713;
+      --green: #233b30;
+      --light: #d8d0b9;
+      --red: #a83b35;
+      --gold: #c6a76a;
+      --muted: #918e7e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--light);
+      background-color: var(--bg);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, transparent 49%, #ffffff05 50%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, #ffffff05 50%, transparent 51%),
+        radial-gradient(ellipse at 50% 40%, #26392c 0%, #111a15 65%, #080c0a 100%);
+      background-size: 48px 48px, 48px 48px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 28px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ffffff18;
+      z-index: 5;
+    }
+
+    .brand {
+      font-family: 'Gowun Batang', serif;
+      font-size: 21px;
+      letter-spacing: 5px;
+    }
+
+    .top-note {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 20px 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .open-label {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 5px;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      font-family: 'Gowun Batang', serif;
+      font-size: clamp(76px, 16vw, 150px);
+      font-weight: 700;
+      letter-spacing: 15px;
+      padding-left: 15px;
+      line-height: 1.3;
+      text-shadow: 0 0 25px #c6a76a35;
+    }
+
+    .subtitle {
+      margin-top: 20px;
+      font-family: 'Gowun Batang', serif;
+      font-size: clamp(13px, 2vw, 17px);
+      letter-spacing: 4px;
+      color: #d8d0b9;
+    }
+
+    .description {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2.2;
+      letter-spacing: 1px;
+    }
+
+    .neon-line {
+      width: 70px;
+      height: 1px;
+      background: var(--red);
+      box-shadow: 0 0 12px var(--red);
+      margin: 38px auto;
+    }
+
+    .menu-board {
+      width: min(620px, 100%);
+      padding: 30px 25px;
+      background: #101713cc;
+      border: 1px solid #bca77b55;
+      box-shadow: 0 15px 60px #0008;
+      position: relative;
+    }
+
+    .menu-heading {
+      font-family: 'Gowun Batang', serif;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 5px;
+      margin-bottom: 25px;
+    }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+
+    .menu-list a {
+      padding: 19px 10px;
+      border-top: 1px solid #ffffff20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: .3s;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .menu-list a:nth-child(odd) {
+      border-right: 1px solid #ffffff20;
+      padding-right: 22px;
+    }
+
+    .menu-list a:nth-child(even) {
+      padding-left: 22px;
+    }
+
+    .menu-list a:hover {
+      color: var(--gold);
+      background: #a83b3514;
+    }
+
+    .menu-list small {
+      color: var(--red);
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .scroll-note {
+      position: absolute;
+      bottom: 30px;
+      color: #77796d;
+      font-size: 9px;
+      letter-spacing: 4px;
+    }
+
+    .section {
+      min-height: 55vh;
+      padding: 110px 8%;
+      border-top: 1px solid #ffffff18;
+      text-align: center;
+      scroll-margin-top: 30px;
+    }
+
+    .section-label {
+      color: var(--red);
+      font-size: 10px;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      font-family: 'Gowun Batang', serif;
+      font-size: 30px;
+      font-weight: 400;
+      letter-spacing: 5px;
+      margin-bottom: 25px;
+    }
+
+    .section p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2.3;
+    }
+
+    footer {
+      padding: 35px 20px;
+      text-align: center;
+      border-top: 1px solid #ffffff18;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 2.2;
+      letter-spacing: 1px;
+    }
+
+    footer strong {
+      display: block;
+      color: var(--gold);
+      font-family: 'Gowun Batang', serif;
+      font-size: 15px;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .topbar {
+        padding: 22px 6%;
+      }
+
+      .top-note {
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+
+      .menu-board {
+        padding: 25px 12px;
+      }
+
+      .menu-list a {
+        font-size: 11px;
+        letter-spacing: 1px;
+        padding: 17px 5px;
+      }
+
+      .menu-list a:nth-child(odd) {
+        padding-right: 10px;
+      }
+
+      .menu-list a:nth-child(even) {
+        padding-left: 10px;
+      }
+
+      .section {
+        padding: 80px 7%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">徐書</a>
+    <span class="top-note">OPEN UNTIL THE LAST STORY</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="open-label">✦ &nbsp; WELCOME TO OUR MIDNIGHT PLACE &nbsp; ✦</div>
+
+      <h1 class="logo">徐書</h1>
+
+      <p class="subtitle">느린 걸음으로 써 내려간 우리</p>
+
+      <div class="neon-line"></div>
+
+      <p class="description">
+        서두르지 않아도 괜찮아,<br>
+        우리의 이야기는 느린 문장처럼<br>
+        오래도록 서로의 곁에 쓰여 갈 테니.
+      </p>
+
+      <div class="menu-board">
+        <div class="menu-heading">— MENU OF THE NIGHT —</div>
+
+        <nav class="menu-list">
+          <a href="#about">ABOUT <small>01</small></a>
+          <a href="#profile">PROFILE <small>02</small></a>
+          <a href="#connection">CONNECTION <small>03</small></a>
+          <a href="#darkroom">DARKROOM <small>04</small></a>
+          <a href="#guestbook">GUESTBOOK <small>05</small></a>
+        </nav>
+      </div>
+
+      <div class="scroll-note">SCROLL TO EXPLORE ↓</div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-label">01 — ABOUT</div>
+      <h2>이곳에 오신 것을 환영합니다.</h2>
+      <p>두 사람의 이야기가 머무는 작은 심야 식당입니다.<br>이곳의 주인과 공간에 관한 이야기는 곧 채워집니다.</p>
+    </section>
+
+    <section class="section" id="profile">
+      <div class="section-label">02 — PROFILE</div>
+      <h2>CHARACTER FILE</h2>
+      <p>이곳에 머무는 인물들의 기록을 준비하고 있습니다.</p>
+    </section>
+
+    <section class="section" id="connection">
+      <div class="section-label">03 — CONNECTION</div>
+      <h2>우리의 관계와 이야기</h2>
+      <p>함께 써 내려간 순간들을 이곳에 기록합니다.</p>
+    </section>
+
+    <section class="section" id="darkroom">
+      <div class="section-label">04 — DARKROOM</div>
+      <h2>빛과 그림자의 기록</h2>
+      <p>오래도록 간직하고 싶은 장면들을 모으는 공간입니다.</p>
+    </section>
+
+    <section class="section" id="guestbook">
+      <div class="section-label">05 — GUESTBOOK</div>
+      <h2>오늘의 방문 기록</h2>
+      <p>이곳을 찾아 주신 당신의 흔적을 기다립니다.</p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>徐書</strong>
+    즐거운 시간이 되셨길 바라며 들러주셔서 감사합니다.<br>
+    언제나 이 자리에서 기다리고 있겠습니다.
+    <br><br>
+    © 徐書. ALL STORIES RESERVED.
+  </footer>
+</body>
+</html>
