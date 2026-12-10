@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0a">
+<title>PROFILE — 徐書</title>
+<link rel="stylesheet" href="/style.css?v=18">
+<script defer src="/language.js?v=2"></script>
+<style>
+.profile-index-hero{min-height:48svh;padding:120px 8vw 70px;display:flex;align-items:end;background:radial-gradient(ellipse at 75% 25%,#28372f 0%,#141817 38%,#090a0a 78%);position:relative;overflow:hidden}
+.profile-index-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090a0a 0%,transparent 65%);pointer-events:none}
+.profile-index-title{position:relative;z-index:1}
+.profile-index-title h1{font-size:clamp(42px,7vw,82px);font-weight:400;letter-spacing:.02em;margin:12px 0}
+.profile-index-title p{color:#bdb5ab;font-size:13px;line-height:2}
+.profile-index-section{padding-top:70px}
+.profile-index-section .log-card{min-height:430px}
+.profile-index-section .log-card:focus-visible{outline:2px solid #c4a77a;outline-offset:4px}
+.profile-index-section .record-hanja{font-size:14px;letter-spacing:.24em;color:#d0c6ba;opacity:.72}
+.profile-index-note{margin-top:30px;color:#827b72;font:10px 'DM Mono';letter-spacing:.16em}
+@media(max-width:700px){.profile-index-hero{min-height:42svh;padding:110px 7vw 48px}.profile-index-section{padding-top:55px}.profile-index-section .log-card{min-height:340px}}
+</style>
+</head>
+<body>
+<div class="top-controls detail-controls">
+  <div class="language-switcher" role="group" aria-label="Select language">
+    <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="ja" aria-pressed="false">JP</button>
+  </div>
+<button class="menu" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nightMenu" data-i18n-aria="menuOpen">MENU</button></div>
+<a class="back" href="/" data-i18n="backMain">← MAIN STREET로 돌아가기</a>
+<div class="menu-backdrop" id="menuBackdrop" hidden></div>
+<aside class="night-menu" id="nightMenu" aria-hidden="true" aria-label="徐書 메뉴판">
+  <div class="menu-paper">
+    <div class="menu-paper-top"><span>徐書 · HONG KONG 1999</span><button type="button" class="menu-close" id="menuClose" aria-label="메뉴 닫기">CLOSE ×</button></div>
+    <div class="menu-title-cn" data-i18n="nightDirectory">夜間目錄</div>
+    <div class="menu-title-en" data-i18n="nightDirectorySub">NIGHT DIRECTORY · OPEN LATE</div>
+    <div class="menu-rule"></div>
+    <nav class="menu-items">
+      <a href="/"><span class="menu-no">01</span><span><b>MAIN STREET</b><small data-i18n="menuMain">메인 거리</small></span><b class="menu-price">HK$ 0</b></a>
+      <a href="/PROFILE/"><span class="menu-no">02</span><span><b>PROFILE</b><small data-i18n="menuProfile">인물 프로파일</small></span><b class="menu-price">HK$ 18</b></a>
+      <a href="/CONNECTION/"><span class="menu-no">03</span><span><b>CONNECTION</b><small data-i18n="menuConnection">관계와 이야기</small></span><b class="menu-price">HK$ 28</b></a>
+      <a href="/DARKROOM/"><span class="menu-no">04</span><span><b>DARKROOM</b><small data-i18n="menuDarkroom">암실 · 일러스트</small></span><b class="menu-price">HK$ 38</b></a>
+      <a href="/DOCUMENTS/"><span class="menu-no">05</span><span><b>DOCUMENTS</b><small data-i18n="menuDocuments">자료 보관실</small></span><b class="menu-price">HK$ 12</b></a>
+      <a href="/#about"><span class="menu-no">06</span><span><b>ABOUT</b><small data-i18n="menuAbout">가게 및 주인장 소개</small></span><b class="menu-price">HK$ 08</b></a>
+      <a href="/#guestbook"><span class="menu-no">07</span><span><b>GUESTBOOK</b><small data-i18n="menuGuestbook">식당 후기</small></span><b class="menu-price">FREE</b></a>
+    </nav>
+    <div class="menu-paper-bottom">THANK YOU FOR VISITING · 謝謝光臨</div>
+  </div>
+</aside>
+<header class="profile-index-hero">
+  <div class="profile-index-title">
+    <div class="eyebrow">02 · CHARACTER DIRECTORY</div>
+    <h1>PROFILE</h1>
+    <p data-i18n-html="sectionIntro">서로 다른 시선으로 기록된<br>우리의 첫 번째 페이지.</p>
+  </div>
+</header>
+<main>
+  <section class="section profile-index-section">
+    <div class="section-head">
+      <div><div class="eyebrow">TWO SIDES OF THE SAME NIGHT</div><h2 data-i18n="sectionTitle">각자의 밤, 하나의 이야기</h2></div>
+      <p>徐書 食堂<br>CHARACTER FILES · 1999</p>
+    </div>
+    <div class="log-grid">
+      <a class="log-card doyun" href="/A%20Story%20Written%20Slowly/서도윤/">
+        <div class="log-card-content">
+          <div class="eyebrow">徐道允 · RECORD 01</div>
+          <div class="record-hanja">SEO DOYUN</div>
+          <h3 data-i18n="doyun">서도윤</h3>
+          <p data-i18n-html="doyunIntro">낯선 얼굴 하나가 자꾸만 눈에 밟혔다.<br>별것 아닌 호기심이라고 생각했다.</p>
+          <span class="arrow" data-i18n="openRecord">OPEN RECORD ↗</span>
+        </div>
+      </a>
+      <a class="log-card seoha" href="/A%20Story%20Written%20Slowly/진서하/">
+        <div class="log-card-content">
+          <div class="eyebrow">秦書霞 · RECORD 01</div>
+          <div class="record-hanja">JIN SEOHA</div>
+          <h3 data-i18n="seoha">진서하</h3>
+          <p data-i18n-html="seohaIntro">평소와 다를 것 없는 밤이었다.<br>그 남자가 문을 열고 들어오기 전까지는.</p>
+          <span class="arrow" data-i18n="openRecord">OPEN RECORD ↗</span>
+        </div>
+      </a>
+    </div>
+    <div class="profile-index-note">徐書 · PRIVATE CHARACTER ARCHIVE</div>
+  </section>
+</main>
+<footer class="footer"><span>徐書 — A STORY WRITTEN SLOWLY</span><span>CHARACTER DIRECTORY · HONG KONG, 1999</span></footer>
+<script>
+(function(){
+ const toggle=document.getElementById('menuToggle'), panel=document.getElementById('nightMenu'), backdrop=document.getElementById('menuBackdrop'), close=document.getElementById('menuClose');
+ if(!toggle||!panel||!backdrop)return;
+ function openMenu(){panel.classList.add('is-open');backdrop.hidden=false;requestAnimationFrame(()=>backdrop.classList.add('is-visible'));panel.setAttribute('aria-hidden','false');toggle.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');close.focus();}
+ function closeMenu(){panel.classList.remove('is-open');backdrop.classList.remove('is-visible');panel.setAttribute('aria-hidden','true');toggle.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');setTimeout(()=>{backdrop.hidden=true;},260);toggle.focus();}
+ toggle.addEventListener('click',openMenu);close.addEventListener('click',closeMenu);backdrop.addEventListener('click',closeMenu);
+ panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open'))closeMenu();});
+})();
+</script>
+</body>
+</html>

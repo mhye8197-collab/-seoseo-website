@@ -1,355 +1,230 @@
-
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101713">
-  <title>徐書 — 느린 걸음으로 써 내려간 우리</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap');
-
-    :root {
-      --bg: #101713;
-      --green: #233b30;
-      --light: #d8d0b9;
-      --red: #a83b35;
-      --gold: #c6a76a;
-      --muted: #918e7e;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      color: var(--light);
-      background-color: var(--bg);
-      font-family: 'Noto Sans KR', sans-serif;
-      font-weight: 300;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        linear-gradient(90deg, transparent 49%, #ffffff05 50%, transparent 51%),
-        linear-gradient(0deg, transparent 49%, #ffffff05 50%, transparent 51%),
-        radial-gradient(ellipse at 50% 40%, #26392c 0%, #111a15 65%, #080c0a 100%);
-      background-size: 48px 48px, 48px 48px, auto;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .topbar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 28px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #ffffff18;
-      z-index: 5;
-    }
-
-    .brand {
-      font-family: 'Gowun Batang', serif;
-      font-size: 21px;
-      letter-spacing: 5px;
-    }
-
-    .top-note {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 3px;
-    }
-
-    .hero {
-      min-height: 100vh;
-      padding: 150px 20px 90px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-    }
-
-    .open-label {
-      color: var(--gold);
-      font-size: 10px;
-      letter-spacing: 5px;
-      margin-bottom: 30px;
-    }
-
-    .logo {
-      font-family: 'Gowun Batang', serif;
-      font-size: clamp(76px, 16vw, 150px);
-      font-weight: 700;
-      letter-spacing: 15px;
-      padding-left: 15px;
-      line-height: 1.3;
-      text-shadow: 0 0 25px #c6a76a35;
-    }
-
-    .subtitle {
-      margin-top: 20px;
-      font-family: 'Gowun Batang', serif;
-      font-size: clamp(13px, 2vw, 17px);
-      letter-spacing: 4px;
-      color: #d8d0b9;
-    }
-
-    .description {
-      margin-top: 22px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 2.2;
-      letter-spacing: 1px;
-    }
-
-    .neon-line {
-      width: 70px;
-      height: 1px;
-      background: var(--red);
-      box-shadow: 0 0 12px var(--red);
-      margin: 38px auto;
-    }
-
-    .menu-board {
-      width: min(620px, 100%);
-      padding: 30px 25px;
-      background: #101713cc;
-      border: 1px solid #bca77b55;
-      box-shadow: 0 15px 60px #0008;
-      position: relative;
-    }
-
-    .menu-heading {
-      font-family: 'Gowun Batang', serif;
-      color: var(--gold);
-      font-size: 12px;
-      letter-spacing: 5px;
-      margin-bottom: 25px;
-    }
-
-    .menu-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0;
-    }
-
-    .menu-list a {
-      padding: 19px 10px;
-      border-top: 1px solid #ffffff20;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: .3s;
-      font-size: 13px;
-      letter-spacing: 2px;
-    }
-
-    .menu-list a:nth-child(odd) {
-      border-right: 1px solid #ffffff20;
-      padding-right: 22px;
-    }
-
-    .menu-list a:nth-child(even) {
-      padding-left: 22px;
-    }
-
-    .menu-list a:hover {
-      color: var(--gold);
-      background: #a83b3514;
-    }
-
-    .menu-list small {
-      color: var(--red);
-      font-size: 9px;
-      letter-spacing: 1px;
-    }
-
-    .scroll-note {
-      position: absolute;
-      bottom: 30px;
-      color: #77796d;
-      font-size: 9px;
-      letter-spacing: 4px;
-    }
-
-    .section {
-      min-height: 55vh;
-      padding: 110px 8%;
-      border-top: 1px solid #ffffff18;
-      text-align: center;
-      scroll-margin-top: 30px;
-    }
-
-    .section-label {
-      color: var(--red);
-      font-size: 10px;
-      letter-spacing: 5px;
-      margin-bottom: 20px;
-    }
-
-    .section h2 {
-      font-family: 'Gowun Batang', serif;
-      font-size: 30px;
-      font-weight: 400;
-      letter-spacing: 5px;
-      margin-bottom: 25px;
-    }
-
-    .section p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2.3;
-    }
-
-    footer {
-      padding: 35px 20px;
-      text-align: center;
-      border-top: 1px solid #ffffff18;
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 2.2;
-      letter-spacing: 1px;
-    }
-
-    footer strong {
-      display: block;
-      color: var(--gold);
-      font-family: 'Gowun Batang', serif;
-      font-size: 15px;
-      letter-spacing: 4px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .topbar {
-        padding: 22px 6%;
-      }
-
-      .top-note {
-        font-size: 8px;
-        letter-spacing: 1px;
-      }
-
-      .menu-board {
-        padding: 25px 12px;
-      }
-
-      .menu-list a {
-        font-size: 11px;
-        letter-spacing: 1px;
-        padding: 17px 5px;
-      }
-
-      .menu-list a:nth-child(odd) {
-        padding-right: 10px;
-      }
-
-      .menu-list a:nth-child(even) {
-        padding-left: 10px;
-      }
-
-      .section {
-        padding: 80px 7%;
-      }
-    }
-  </style>
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111313">
+<title>徐書 — A STORY WRITTEN SLOWLY</title>
+<meta name="description" content="구룡성채 그 어딘가, 두 사람의 이야기 기록소.">
+<link rel="canonical" href="https://seoseo-website-eo-7d36.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="徐書">
+<meta property="og:title" content="徐書 — A STORY WRITTEN SLOWLY">
+<meta property="og:description" content="구룡성채 그 어딘가, 두 사람의 이야기 기록소.">
+<meta property="og:url" content="https://seoseo-website-eo-7d36.vercel.app/">
+<meta property="og:image" content="https://seoseo-website-eo-7d36.vercel.app/A%20Story%20Written%20Slowly/%EC%84%9C%EC%84%9C/%EC%BB%A4%EB%B2%84.jpg">
+<meta property="og:image:secure_url" content="https://seoseo-website-eo-7d36.vercel.app/A%20Story%20Written%20Slowly/%EC%84%9C%EC%84%9C/%EC%BB%A4%EB%B2%84.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="徐書 — A STORY WRITTEN SLOWLY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="徐書 — A STORY WRITTEN SLOWLY">
+<meta name="twitter:description" content="구룡성채 그 어딘가, 두 사람의 이야기 기록소.">
+<meta name="twitter:image" content="https://seoseo-website-eo-7d36.vercel.app/A%20Story%20Written%20Slowly/%EC%84%9C%EC%84%9C/%EC%BB%A4%EB%B2%84.jpg">
+<link rel="stylesheet" href="/style.css?v=18">
+<script defer src="/language.js?v=3"></script>
 </head>
-
 <body>
-  <header class="topbar">
-    <a class="brand" href="#">徐書</a>
-    <span class="top-note">OPEN UNTIL THE LAST STORY</span>
-  </header>
+<div class="top-controls" style="position:fixed!important;top:18px!important;right:5vw!important;z-index:99999!important;transform:none!important;"><div class="language-switcher" role="group" aria-label="Select language"><button type="button" data-lang="ko" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ja" aria-pressed="false">JP</button></div><button class="menu" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nightMenu" data-i18n-aria="menuOpen">MENU</button></div>
+<div class="page-background" aria-hidden="true"><img src="/A%20Story%20Written%20Slowly/%EC%84%9C%EC%84%9C/%EB%A9%94%EC%9D%B8.png?v=3" alt=""></div>
+<header class="hero" id="top">
+<img class="hero-photo" src="/A%20Story%20Written%20Slowly/%EC%84%9C%EC%84%9C/%EB%A9%94%EC%9D%B8.png?v=2" alt="" aria-hidden="true" fetchpriority="high">
 
-  <main>
-    <section class="hero">
-      <div class="open-label">✦ &nbsp; WELCOME TO OUR MIDNIGHT PLACE &nbsp; ✦</div>
-
-      <h1 class="logo">徐書</h1>
-
-      <p class="subtitle">느린 걸음으로 써 내려간 우리</p>
-
-      <div class="neon-line"></div>
-
-      <p class="description">
-        서두르지 않아도 괜찮아,<br>
-        우리의 이야기는 느린 문장처럼<br>
-        오래도록 서로의 곁에 쓰여 갈 테니.
-      </p>
-
-      <div class="menu-board">
-        <div class="menu-heading">— MENU OF THE NIGHT —</div>
-
-        <nav class="menu-list">
-          <a href="#about">ABOUT <small>01</small></a>
-          <a href="#profile">PROFILE <small>02</small></a>
-          <a href="#connection">CONNECTION <small>03</small></a>
-          <a href="#darkroom">DARKROOM <small>04</small></a>
-          <a href="#guestbook">GUESTBOOK <small>05</small></a>
-        </nav>
+<div class="hero-inner"><div class="logo-row"><div class="logo" aria-label="徐書"><img src="/A%20Story%20Written%20Slowly/%EC%84%9C%EC%84%9C/%E5%BE%90%31.png?v=9" alt="徐"><img src="/A%20Story%20Written%20Slowly/%EC%84%9C%EC%84%9C/%E6%9B%B8%31.png?v=9" alt="書"></div><div class="vertical-en">A Story<br>Written<br>Slowly</div></div><div class="hero-copy"><div class="eyebrow">A STORY WRITTEN SLOWLY</div><h1 data-i18n="homeTitle">느린 걸음으로 써 내려간 우리</h1><p data-i18n="homeIntro">서두르지 않아도 괜찮아, 우리의 이야기는 느린 문장처럼 오래도록 서로의 곁에 쓰여 갈 테니.</p></div></div><div class="scroll-note" data-i18n="scroll">SCROLL TO READ</div></header>
+<div class="menu-backdrop" id="menuBackdrop" hidden></div>
+<aside class="night-menu" id="nightMenu" aria-hidden="true" aria-label="徐書 메뉴판">
+  <div class="menu-paper">
+    <div class="menu-paper-top"><span>徐書 · HONG KONG 1999</span><button type="button" class="menu-close" id="menuClose" aria-label="메뉴 닫기">CLOSE ×</button></div>
+    <div class="menu-title-cn" data-i18n="nightDirectory">夜間目錄</div>
+    <div class="menu-title-en" data-i18n="nightDirectorySub">NIGHT DIRECTORY · OPEN LATE</div>
+    <div class="menu-rule"></div>
+    <nav class="menu-items">
+      <a href="#top"><span class="menu-no">01</span><span><b>MAIN STREET</b><small data-i18n="menuMain">메인 거리</small></span><b class="menu-price">HK$ 0</b></a>
+      <a href="/PROFILE/"><span class="menu-no">02</span><span><b>PROFILE</b><small data-i18n="menuProfile">인물 프로파일</small></span><b class="menu-price">HK$ 18</b></a>
+      <a href="/CONNECTION/"><span class="menu-no">03</span><span><b>CONNECTION</b><small data-i18n="menuConnection">관계와 이야기</small></span><b class="menu-price">HK$ 28</b></a>
+      <a href="/DARKROOM/"><span class="menu-no">04</span><span><b>DARKROOM</b><small data-i18n="menuDarkroom">암실 · 일러스트</small></span><b class="menu-price">HK$ 38</b></a>
+      <a href="/DOCUMENTS/"><span class="menu-no">05</span><span><b>DOCUMENTS</b><small data-i18n="menuDocuments">자료 보관실</small></span><b class="menu-price">HK$ 12</b></a>
+      <a href="#about"><span class="menu-no">06</span><span><b>ABOUT</b><small data-i18n="menuAbout">가게 및 주인장 소개</small></span><b class="menu-price">HK$ 08</b></a>
+      <a href="#guestbook"><span class="menu-no">07</span><span><b>GUESTBOOK</b><small data-i18n="menuGuestbook">식당 후기</small></span><b class="menu-price">FREE</b></a>
+    </nav>
+    <div class="menu-paper-bottom">THANK YOU FOR VISITING · 謝謝光臨</div>
+  </div>
+</aside>
+<script>
+(function(){
+ const toggle=document.getElementById('menuToggle'), panel=document.getElementById('nightMenu'), backdrop=document.getElementById('menuBackdrop'), close=document.getElementById('menuClose');
+ if(!toggle||!panel||!backdrop)return;
+ function openMenu(){panel.classList.add('is-open');backdrop.hidden=false;requestAnimationFrame(()=>backdrop.classList.add('is-visible'));panel.setAttribute('aria-hidden','false');toggle.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');close.focus();}
+ function closeMenu(){panel.classList.remove('is-open');backdrop.classList.remove('is-visible');panel.setAttribute('aria-hidden','true');toggle.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');setTimeout(()=>{backdrop.hidden=true;},260);toggle.focus();}
+ toggle.addEventListener('click',openMenu);close.addEventListener('click',closeMenu);backdrop.addEventListener('click',closeMenu);
+ panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open'))closeMenu();});
+})();
+</script>
+<main><section class="section" id="records"><div class="section-head"><div><div class="eyebrow">TWO SIDES OF THE SAME NIGHT</div><h2 data-i18n="sectionTitle">각자의 밤, 하나의 이야기</h2></div><p data-i18n-html="sectionIntro">서로 다른 시선으로 기록된<br>우리의 첫 번째 페이지.</p></div><div class="log-grid"><a class="log-card doyun" href="/A%20Story%20Written%20Slowly/서도윤/"><div class="log-card-content"><div class="eyebrow">徐道允 · RECORD 01</div><h3 data-i18n="doyun">서도윤</h3><p data-i18n-html="doyunIntro">낯선 얼굴 하나가 자꾸만 눈에 밟혔다.<br>별것 아닌 호기심이라고 생각했다.</p><span class="arrow" data-i18n="openRecord">OPEN RECORD ↗</span></div></a><a class="log-card seoha" href="/A%20Story%20Written%20Slowly/진서하/"><div class="log-card-content"><div class="eyebrow">秦書霞 · RECORD 01</div><h3 data-i18n="seoha">진서하</h3><p data-i18n-html="seohaIntro">평소와 다를 것 없는 밤이었다.<br>그 남자가 문을 열고 들어오기 전까지는.</p><span class="arrow" data-i18n="openRecord">OPEN RECORD ↗</span></div></a></div></section>
+<section class="section about-section" id="about">
+  <div class="section-head"><div><div class="eyebrow" data-i18n="aboutEyebrow">THE PLACE & THE PEOPLE</div><h2 data-i18n="aboutTitle">ABOUT THIS PLACE</h2></div><p data-i18n-html="aboutLead">가게를 소개합니다.<br>그리고 이곳을 함께 꾸려가는 두 명의 주인장.</p></div>
+  <div class="about-intro"><span class="about-stamp" data-i18n="established">徐書 食堂 · EST. 1999</span><p data-i18n-html="aboutIntro">느린 걸음으로 써 내려간 우리.<br>이곳은 두 사람의 이야기와 그 흔적을 모아두는 작은 밤의 기록실입니다.</p></div>
+  <div class="owner-grid">
+    <article class="owner-card">
+      <div class="owner-banner owner-banner-one"><span class="banner-caption"><span data-i18n="owner01">OWNER 01</span> <small data-i18n="ownerBanner">YOUR BANNER IMAGE</small></span></div>
+      <div class="owner-info"><div class="owner-kicker" data-i18n="ownerOne">THE FIRST OWNER</div><h3 data-i18n="owner01">OWNER 01</h3><p class="owner-bio" data-i18n="ownerBioOne">첫 번째 주인장의 소개가 들어갈 자리입니다. 이름과 간단한 인사, 담당하는 작업이나 취향 등을 자유롭게 적어주세요.</p>
+        <div class="owner-links"><a href="#" class="owner-link is-placeholder" aria-disabled="true" tabindex="-1"><span data-i18n="xTwitter">X / TWITTER ↗</span></a><a href="#" class="owner-link is-placeholder" aria-disabled="true" tabindex="-1"><span data-i18n="instagram">INSTAGRAM ↗</span></a><a href="#" class="owner-link is-placeholder" aria-disabled="true" tabindex="-1"><span data-i18n="otherLink">OTHER LINK ↗</span></a></div>
       </div>
+    </article>
+    <article class="owner-card">
+      <div class="owner-banner owner-banner-two"><span class="banner-caption"><span data-i18n="owner02">OWNER 02</span> <small data-i18n="ownerBanner">YOUR BANNER IMAGE</small></span></div>
+      <div class="owner-info"><div class="owner-kicker" data-i18n="ownerTwo">THE SECOND OWNER</div><h3 data-i18n="owner02">OWNER 02</h3><p class="owner-bio" data-i18n="ownerBioTwo">두 번째 주인장의 소개가 들어갈 자리입니다. 첫 번째 주인장과 별도로 배너와 소개, 외부 링크를 등록할 수 있습니다.</p>
+        <div class="owner-links"><a href="#" class="owner-link is-placeholder" aria-disabled="true" tabindex="-1"><span data-i18n="xTwitter">X / TWITTER ↗</span></a><a href="#" class="owner-link is-placeholder" aria-disabled="true" tabindex="-1"><span data-i18n="instagram">INSTAGRAM ↗</span></a><a href="#" class="owner-link is-placeholder" aria-disabled="true" tabindex="-1"><span data-i18n="otherLink">OTHER LINK ↗</span></a></div>
+      </div>
+    </article>
+  </div>
+  <div class="about-signoff"><span data-i18n="fromOwners">FROM THE OWNERS</span><p data-i18n="aboutSignoff">이곳을 찾아주신 모든 분께, 잠시나마 편안한 밤이 되었기를.</p></div>
+</section>
+<section class="section guestbook-section" id="guestbook">
+  <div class="section-head"><div><div class="eyebrow" data-i18n="guestEyebrow">A LITTLE NOTE FROM OUR GUESTS</div><h2 data-i18n="guestTitle">GUESTBOOK</h2></div><p data-i18n-html="guestLead">식사를 마친 뒤 남겨주신<br>작은 흔적을 모아둡니다.</p></div>
+  <div class="guestbook-intro"><div class="guestbook-cn" data-i18n="guestCn">食堂 留言簿</div><div class="guestbook-sub" data-i18n="guestSub">徐書 食堂 · VISITOR'S RECEIPTS</div><p><span data-i18n="guestIntro">방문해주셔서 감사합니다. 짧은 인사도 이곳에 소중히 보관하겠습니다.</span><br><small class="local-save-note" data-i18n="localSave">남겨주신 후기는 모든 방문자에게 공개됩니다.</small></p></div>
+  <div class="receipt-form-wrap">
+    <form id="guestbookForm" class="receipt-form">
+      <div class="receipt-head"><span>徐書 食堂</span><small data-i18n="leaveNote">LEAVE YOUR NOTE</small></div>
+      <div class="receipt-meta"><span data-i18n="newReceipt">NEW RECEIPT</span><span><span data-i18n="receiptNo">NO.</span> <b>WAITING</b></span></div>
+      <div class="receipt-field"><label data-i18n="guestName">GUEST NAME</label><div class="guest-mode"><label><input type="radio" name="guestMode" value="nickname" checked> <span data-i18n="nickname">닉네임</span></label><label><input type="radio" name="guestMode" value="anonymous"> <span data-i18n="anonymous">익명</span></label></div><input id="guestName" maxlength="24" placeholder="닉네임을 입력해주세요." data-i18n-placeholder="nicknamePlaceholder" autocomplete="nickname"></div>
+      <div class="receipt-field"><label for="guestMessage" data-i18n="visitorNote">VISITOR'S NOTE</label><textarea id="guestMessage" maxlength="500" rows="5" placeholder="오늘 식당에서의 기억을 남겨주세요. (최대 500자)" data-i18n-placeholder="notePlaceholder" required></textarea><div class="receipt-counter"><span data-i18n="oneMemory">ONE LITTLE MEMORY</span><span id="guestCount">0 / 500</span></div></div>
+      <button class="receipt-submit" type="submit"><span data-i18n="printReceipt">PRINT MY RECEIPT</span><b>↗</b></button>
+      <p class="guestbook-status" id="guestbookStatus" data-i18n="guestHint" role="status" aria-live="polite">닉네임 또는 익명으로 후기를 남길 수 있습니다.</p>
+      <div class="receipt-tear"></div>
+    </form>
+  </div>
+  <div class="receipt-list-head"><span data-i18n="collected">COLLECTED RECEIPTS</span><span id="receiptTotal">NIGHT NOTES · 徐書</span></div>
+  <div class="receipt-list" id="receiptList"><div class="receipt-loading">영수증을 불러오는 중입니다...</div></div>
+  <div class="guestbook-fixed-note" data-i18n="footerThanks">즐거운 시간이 되셨길 바라며 들러주셔서 감사합니다. 언제나 이 자리에서 기다리고 있겠습니다.</div>
+</section>
+</main><footer class="footer"><span>徐書 — A STORY WRITTEN SLOWLY</span><span data-i18n="footerThanks">즐거운 시간이 되셨길 바라며 들러주셔서 감사합니다. 언제나 이 자리에서 기다리고 있겠습니다.</span></footer>
 
-      <div class="scroll-note">SCROLL TO EXPLORE ↓</div>
-    </section>
 
-    <section class="section" id="about">
-      <div class="section-label">01 — ABOUT</div>
-      <h2>이곳에 오신 것을 환영합니다.</h2>
-      <p>두 사람의 이야기가 머무는 작은 심야 식당입니다.<br>이곳의 주인과 공간에 관한 이야기는 곧 채워집니다.</p>
-    </section>
+<script>
+(function(){
+ const KEY="seoseo_guestbook_receipts_v1";
+ /* ▼ Supabase 설정: Project URL 과 publishable(anon) key 를 붙여넣으세요. 비워두면 이 브라우저에만 저장되는 임시 모드로 동작합니다. */
+ const SUPABASE_URL="";
+ const SUPABASE_KEY="";
+ const REMOTE=!!(SUPABASE_URL&&SUPABASE_KEY);
+ const API=SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/guestbook";
+ const HEADERS={apikey:SUPABASE_KEY,"Content-Type":"application/json"};
+ const COOLDOWN_KEY="seoseo_guestbook_last_post";
+ let cache=[];
+ const form=document.getElementById("guestbookForm");
+ if(!form)return;
+ const nameInput=document.getElementById("guestName");
+ const messageInput=document.getElementById("guestMessage");
+ const count=document.getElementById("guestCount");
+ const status=document.getElementById("guestbookStatus");
+ const list=document.getElementById("receiptList");
+ const total=document.getElementById("receiptTotal");
+ const numberLabel=form.querySelector(".receipt-meta b");
+ const modeInputs=[...document.querySelectorAll('input[name="guestMode"]')];
+ const submit=form.querySelector('button[type="submit"]');
+ const mode=()=>modeInputs.find(x=>x.checked)?.value||"nickname";
+ const setStatus=(text,error)=>{status.textContent=text;status.classList.toggle("is-error",!!error);};
+ function readLocal(){
+  try{const value=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(value)?value.filter(x=>x&&typeof x.message==="string").slice(0,100):[];}
+  catch(e){return [];}
+ }
+ async function load(){
+  if(!REMOTE){cache=readLocal();return;}
+  const res=await fetch(API+"?select=number,name,anonymous,message,created_at&order=created_at.desc&limit=100",{headers:HEADERS});
+  if(!res.ok)throw new Error("load "+res.status);
+  const rows=await res.json();
+  cache=rows.map(x=>({number:x.number,name:x.name,anonymous:x.anonymous,message:x.message,createdAt:Date.parse(x.created_at)}));
+ }
+ function escapeText(value){return String(value??"");}
+ function render(){
+  const entries=cache.slice().sort((a,b)=>b.createdAt-a.createdAt);
+  list.replaceChildren();
+  if(!entries.length){
+   const empty=document.createElement("div");empty.className="receipt-loading";empty.textContent=(window.SEOSO_T?.emptyReceipts||"아직 도착한 영수증이 없습니다. 첫 번째 후기를 남겨주세요.");list.append(empty);
+  }else{
+   entries.forEach((entry,index)=>{
+    const card=document.createElement("article");card.className="receipt-card";
+    card.style.setProperty("--receipt-tilt",(((index%5)-2)*0.65)+"deg");
+    const top=document.createElement("div");top.className="receipt-card-top";
+    const shop=document.createElement("strong");shop.textContent="徐書 食堂";
+    const no=document.createElement("span");no.textContent="NO. "+String(entry.number).padStart(6,"0");
+    top.append(shop,no);
+    const meta=document.createElement("div");meta.className="receipt-card-meta";
+    const guest=document.createElement("span");guest.textContent=(window.SEOSO_T?.guestLabel||"GUEST")+" / "+(entry.anonymous?(window.SEOSO_T?.anonymous||"익명"):entry.name);
+    const date=document.createElement("span");date.textContent=new Date(entry.createdAt).toLocaleString("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
+    meta.append(guest,date);
+    const dash=document.createElement("div");dash.className="receipt-dash";
+    const label=document.createElement("small");label.textContent=window.SEOSO_T?.visitorNote||"VISITOR'S NOTE";
+    const message=document.createElement("p");message.className="receipt-card-message";message.textContent=escapeText(entry.message);
+    const foot=document.createElement("div");foot.className="receipt-card-foot";foot.textContent=window.SEOSO_T?.receiptThanks||"THANK YOU · PLEASE COME AGAIN";
+    card.append(top,meta,dash,label,message,foot);
+    card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",window.SEOSO_T?.detail||"영수증 상세 보기");
+    card.addEventListener("click",()=>openReceipt(entry));
+    card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openReceipt(entry);}});
+    list.append(card);
+   });
+  }
+  total.textContent=(window.SEOSO_T?.total||"TOTAL")+" "+entries.length+" · "+(window.SEOSO_T?.savedOnDevice||"SAVED ON THIS DEVICE");
+  const next=Math.max(0,...entries.map(x=>Number(x.number)||0))+1;
+  numberLabel.textContent=String(next).padStart(6,"0");
+ }
+ function openReceipt(entry){
+  let dialog=document.getElementById("receiptDetail");
+  if(!dialog){
+   dialog=document.createElement("dialog");dialog.id="receiptDetail";dialog.className="receipt-detail";
+   const paper=document.createElement("div");paper.className="receipt-detail-paper";
+   const close=document.createElement("button");close.type="button";close.className="receipt-detail-close";close.textContent=window.SEOSO_T?.closeDetail||"CLOSE ×";close.addEventListener("click",()=>dialog.close());
+   const content=document.createElement("div");content.id="receiptDetailContent";
+   paper.append(close,content);dialog.append(paper);dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});document.body.append(dialog);
+  }
+  const content=dialog.querySelector("#receiptDetailContent");content.replaceChildren();
+  const title=document.createElement("h3");title.textContent="徐書 食堂";
+  const number=document.createElement("p");number.className="detail-number";number.textContent=(window.SEOSO_T?.recordNumber||"RECEIPT NO.")+" "+String(entry.number).padStart(6,"0");
+  const guest=document.createElement("p");guest.textContent=(window.SEOSO_T?.guestLabel||"GUEST")+" / "+(entry.anonymous?(window.SEOSO_T?.anonymous||"익명"):entry.name);
+  const date=document.createElement("p");date.textContent=new Date(entry.createdAt).toLocaleString("ko-KR");
+  const label=document.createElement("small");label.textContent="VISITOR'S NOTE";
+  const message=document.createElement("p");message.className="detail-message";message.textContent=entry.message;
+  const foot=document.createElement("p");foot.className="detail-thanks";foot.textContent="THANK YOU · PLEASE COME AGAIN";
+  content.append(title,number,guest,date,label,message,foot);dialog.showModal();
+ }
+ messageInput.addEventListener("input",()=>count.textContent=messageInput.value.length+" / 500");
+ modeInputs.forEach(input=>input.addEventListener("change",()=>{
+  const anonymous=mode()==="anonymous";nameInput.disabled=anonymous;nameInput.placeholder=anonymous?(window.SEOSO_T?.anonymousPlaceholder||"익명으로 작성합니다."):(window.SEOSO_T?.nicknamePlaceholder||"닉네임을 입력해주세요.");
+  if(anonymous)nameInput.value="";
+ }));
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const anonymous=mode()==="anonymous",name=anonymous?"익명":nameInput.value.trim().slice(0,30),message=messageInput.value.trim();
+  if(!anonymous&&!name){setStatus((window.SEOSO_T?.requiredName||"닉네임을 입력하거나 익명을 선택해주세요."),true);return;}
+  if(!message){setStatus((window.SEOSO_T?.requiredMessage||"후기 내용을 입력해주세요."),true);return;}
+  if(message.length>500){setStatus((window.SEOSO_T?.tooLong||"후기는 500자 이내로 작성해주세요."),true);return;}
+  let last=0;try{last=Number(localStorage.getItem(COOLDOWN_KEY))||0;}catch(e){}
+  if(Date.now()-last<30000){setStatus((window.SEOSO_T?.cooldown||"잠시 후에 다시 남겨주세요. (30초에 한 번 작성할 수 있어요.)"),true);return;}
+  submit.disabled=true;
+  try{
+   if(REMOTE){
+    const res=await fetch(API,{method:"POST",headers:{...HEADERS,Prefer:"return=minimal"},body:JSON.stringify({name,anonymous,message})});
+    if(!res.ok)throw new Error("post "+res.status);
+    await load();
+   }else{
+    const entries=readLocal();const next=Math.max(0,...entries.map(x=>Number(x.number)||0))+1;
+    entries.push({number:next,name,anonymous,message,createdAt:Date.now()});
+    localStorage.setItem(KEY,JSON.stringify(entries.slice(-100)));
+    cache=entries;
+   }
+   try{localStorage.setItem(COOLDOWN_KEY,String(Date.now()));}catch(e){}
+   form.reset();nameInput.disabled=false;count.textContent="0 / 500";
+   setStatus((window.SEOSO_T?.savedLocal||"영수증이 등록되었습니다. 방문해주셔서 감사합니다."));
+   render();
+  }catch(error){setStatus((window.SEOSO_T?.saveError||"후기를 저장하지 못했습니다. 잠시 후 다시 시도해주세요."),true);}
+  finally{submit.disabled=false;}
+ });
 
-    <section class="section" id="profile">
-      <div class="section-label">02 — PROFILE</div>
-      <h2>CHARACTER FILE</h2>
-      <p>이곳에 머무는 인물들의 기록을 준비하고 있습니다.</p>
-    </section>
-
-    <section class="section" id="connection">
-      <div class="section-label">03 — CONNECTION</div>
-      <h2>우리의 관계와 이야기</h2>
-      <p>함께 써 내려간 순간들을 이곳에 기록합니다.</p>
-    </section>
-
-    <section class="section" id="darkroom">
-      <div class="section-label">04 — DARKROOM</div>
-      <h2>빛과 그림자의 기록</h2>
-      <p>오래도록 간직하고 싶은 장면들을 모으는 공간입니다.</p>
-    </section>
-
-    <section class="section" id="guestbook">
-      <div class="section-label">05 — GUESTBOOK</div>
-      <h2>오늘의 방문 기록</h2>
-      <p>이곳을 찾아 주신 당신의 흔적을 기다립니다.</p>
-    </section>
-  </main>
-
-  <footer>
-    <strong>徐書</strong>
-    즐거운 시간이 되셨길 바라며 들러주셔서 감사합니다.<br>
-    언제나 이 자리에서 기다리고 있겠습니다.
-    <br><br>
-    © 徐書. ALL STORIES RESERVED.
-  </footer>
-</body>
-</html>
+ document.addEventListener("seoso:languagechange",function(){const dict=window.SEOSO_T||{};if(status&&!status.classList.contains("is-error"))status.textContent=dict.guestHint||status.textContent;if(nameInput){const anonymous=mode()==="anonymous";nameInput.placeholder=anonymous?(dict.anonymousPlaceholder||""):(dict.nicknamePlaceholder||"");}if(count)count.textContent=messageInput.value.length+" / 500";render();});
+ window.addEventListener("storage",event=>{if(!REMOTE&&event.key===KEY){cache=readLocal();render();}});
+ load().then(render).catch(()=>{
+  list.replaceChildren();const err=document.createElement("div");err.className="receipt-loading";
+  err.textContent=(window.SEOSO_T?.loadError||"영수증을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.");list.append(err);
+ });
+})();
+</script></body></html>

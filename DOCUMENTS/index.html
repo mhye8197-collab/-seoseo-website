@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171713"><title>DOCUMENTS — 徐書</title><link rel="stylesheet" href="/style.css?v=18"><script defer src="/language.js?v=6"></script>
+<style>
+:root{--paper:#c8b58e;--paper-light:#e0d0aa;--ink:#39382b;--green:#a7bd83;--glow:#a5c77a}
+body{margin:0;background:#171913;color:#d8d0b9;overflow-x:hidden}
+.doc-room{position:relative;isolation:isolate;min-height:100vh;background:radial-gradient(ellipse at 78% 42%,#81945b20,transparent 42%),linear-gradient(135deg,#25271e,#151711 70%)}
+.doc-room:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 79% 42%,#a8c77b20,transparent 34%),repeating-linear-gradient(0deg,transparent 0 3px,#ffffff04 4px)}
+.doc-hero{padding:126px 8vw 48px;border-bottom:1px solid #9c966044;background:linear-gradient(115deg,#26271f,#1b1e17 72%,#22291d)}
+.doc-hero h1{font-size:clamp(42px,8vw,82px);font-weight:400;letter-spacing:.06em;margin:14px 0;color:#e2d7bd}
+.doc-hero p{font-size:13px;line-height:2;color:#b8b49a;max-width:590px}
+.doc-wrap{max-width:1180px;margin:auto;padding:48px 5vw 100px}
+.doc-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#a8a783;font:10px 'DM Mono',monospace;letter-spacing:.14em;border-bottom:1px solid #9c966044;padding-bottom:14px;margin-bottom:26px}
+.doc-columns{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+.doc-section-title{font:10px 'DM Mono',monospace;letter-spacing:.15em;color:#aeb78d;margin:0 0 18px}
+.doc-papers{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 8px 20px}
+.doc-paper{position:relative;min-height:160px;padding:22px 17px 18px;text-align:left;border:1px solid #eee0bc;background:radial-gradient(ellipse at 100% 0%,#b2d28b88,transparent 48%),linear-gradient(145deg,#e0d0aa,#bda77d);color:var(--ink);box-shadow:0 0 24px #a5c77a24,3px 5px 0 #514b37,7px 12px 18px #0008;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.doc-paper:nth-child(2n){transform:rotate(1.2deg)}.doc-paper:nth-child(2n+1){transform:rotate(-.8deg)}
+.doc-paper:hover,.doc-paper:focus-visible{transform:translateY(-5px) rotate(0);box-shadow:0 0 34px #b4db8b55,3px 7px 0 #514b37,8px 15px 22px #0009;outline:1px solid #d9e4a4}
+.doc-paper:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#b8d99a18 65%,#9fc47c35)}
+.doc-paper small{display:block;font:9px 'DM Mono',monospace;letter-spacing:.12em;color:#72684e;margin-bottom:20px}
+.doc-paper strong{display:block;font:600 15px Georgia,serif;letter-spacing:.03em}
+.doc-paper span{display:block;font-size:10px;margin-top:10px;color:#71664f}
+.doc-stamp{position:absolute;right:12px;bottom:12px;border:1px solid #91443b;color:#91443b;padding:4px 6px;font:8px 'DM Mono',monospace;letter-spacing:.1em;transform:rotate(-8deg)}
+.doc-terminal{position:relative;min-height:326px;padding:17px;background:linear-gradient(145deg,#101710,#0a100c);border:1px solid #687d5d88;box-shadow:0 0 35px #a8d17b20,0 15px 30px #0009}
+.doc-terminal:before{content:"";position:absolute;inset:-18px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,#a9d27b20,transparent 70%);filter:blur(8px)}
+.terminal-bar{display:flex;align-items:center;gap:6px;padding-bottom:13px;border-bottom:1px solid #8ca47744;margin-bottom:16px}
+.terminal-bar i{width:7px;height:7px;border-radius:50%;background:#747e5d}.terminal-bar span{margin-left:8px;font:9px 'DM Mono',monospace;color:#9daa7f;letter-spacing:.13em}
+.terminal-screen{font:11px/2 'DM Mono',monospace;color:#b9c99d;text-shadow:0 0 8px #9fcb75a0}
+.terminal-screen .muted{color:#738b69}
+.terminal-row{display:flex;justify-content:space-between;gap:8px;width:100%;padding:10px 4px;background:none;border:0;border-bottom:1px solid #8da87c33;color:#c4d2ac;text-align:left;font:10px 'DM Mono',monospace;cursor:pointer}
+.terminal-row:hover{background:#a7c98218;color:#edffd1}
+.doc-modal{display:none;position:fixed;inset:0;z-index:100000;background:#060905ed;overflow:auto;padding:6vh 5vw}
+.doc-modal.open{display:block}
+.doc-sheet{position:relative;max-width:760px;margin:4vh auto;padding:clamp(26px,5vw,54px);background:radial-gradient(ellipse at 100% 0%,#9dbb784f,transparent 48%),linear-gradient(145deg,#dfd0aa,#c3ad82);color:#39382b;box-shadow:0 0 45px #a9ce7a33,0 20px 65px #000c;font-family:Georgia,serif}
+.doc-sheet:before{content:"";position:absolute;inset:12px;border:1px solid #82765d66;pointer-events:none}
+.doc-sheet h2{font-size:clamp(24px,4vw,36px);font-weight:400;margin:28px 0 10px}
+.doc-sheet p{font-size:14px;line-height:2;white-space:pre-line}
+.doc-sheet .file-id{font:10px 'DM Mono',monospace;color:#6b7150;letter-spacing:.13em}
+.doc-close{position:fixed;right:5vw;top:20px;background:#24291e;border:1px solid #9aaa79;color:#e8dec9;padding:10px 15px;font:10px 'DM Mono',monospace;cursor:pointer}
+@media(max-width:760px){.doc-hero{padding:115px 7vw 42px}.doc-wrap{padding:38px 5vw 72px}.doc-columns{grid-template-columns:1fr}.doc-papers{gap:12px}.doc-paper{min-height:145px;padding:18px 14px}}
+@media(max-width:390px){.doc-papers{grid-template-columns:1fr}.doc-paper{min-height:118px}}
+</style></head><body><div class="doc-room">
+<div class="top-controls detail-controls"><div class="language-switcher" role="group" aria-label="Select language"><button type="button" data-lang="ko" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ja" aria-pressed="false">JP</button></div><button class="menu" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nightMenu" data-i18n-aria="menuOpen">MENU</button></div>
+<a class="back" href="/" data-i18n="documentsBack">← MAIN STREET로 돌아가기</a>
+<div class="menu-backdrop" id="menuBackdrop" hidden></div>
+<aside class="night-menu" id="nightMenu" aria-hidden="true" aria-label="徐書 메뉴판">
+  <div class="menu-paper">
+    <div class="menu-paper-top"><span>徐書 · HONG KONG 1999</span><button type="button" class="menu-close" id="menuClose" aria-label="메뉴 닫기">CLOSE ×</button></div>
+    <div class="menu-title-cn" data-i18n="nightDirectory">夜間目錄</div>
+    <div class="menu-title-en" data-i18n="nightDirectorySub">NIGHT DIRECTORY · OPEN LATE</div>
+    <div class="menu-rule"></div>
+    <nav class="menu-items">
+      <a href="/"><span class="menu-no">01</span><span><b>MAIN STREET</b><small data-i18n="menuMain">메인 거리</small></span><b class="menu-price">HK$ 0</b></a>
+      <a href="/PROFILE/"><span class="menu-no">02</span><span><b>PROFILE</b><small data-i18n="menuProfile">인물 프로파일</small></span><b class="menu-price">HK$ 18</b></a>
+      <a href="/CONNECTION/"><span class="menu-no">03</span><span><b>CONNECTION</b><small data-i18n="menuConnection">관계와 이야기</small></span><b class="menu-price">HK$ 28</b></a>
+      <a href="/DARKROOM/"><span class="menu-no">04</span><span><b>DARKROOM</b><small data-i18n="menuDarkroom">암실 · 일러스트</small></span><b class="menu-price">HK$ 38</b></a>
+      <a href="/DOCUMENTS/"><span class="menu-no">05</span><span><b>DOCUMENTS</b><small data-i18n="menuDocuments">자료 보관실</small></span><b class="menu-price">HK$ 12</b></a>
+      <a href="/#about"><span class="menu-no">06</span><span><b>ABOUT</b><small data-i18n="menuAbout">가게 및 주인장 소개</small></span><b class="menu-price">HK$ 08</b></a>
+      <a href="/#guestbook"><span class="menu-no">07</span><span><b>GUESTBOOK</b><small data-i18n="menuGuestbook">식당 후기</small></span><b class="menu-price">FREE</b></a>
+    </nav>
+    <div class="menu-paper-bottom">THANK YOU FOR VISITING · 謝謝光臨</div>
+  </div>
+</aside>
+<header class="doc-hero"><div class="eyebrow">05 · RESTRICTED ARCHIVE</div><h1>DOCUMENTS</h1><p data-i18n="documentsIntro">황갈색 종이 위에 남은 기록과 녹색 빛을 내는 오래된 단말기. 구룡성채의 이야기는 이곳에 보관됩니다.</p></header>
+<main class="doc-wrap"><div class="doc-meta"><span>ARCHIVE ROOM · KOWLOON WALLED CITY</span><span>ACCESS LEVEL : LIMITED</span></div>
+<div class="doc-columns"><section><h2 class="doc-section-title" data-i18n="documentsPaperTitle">PAPER RECORDS · 서류 보관함</h2><div class="doc-papers">
+<button class="doc-paper" data-doc="character"><small>FILE NO. 001 — PERSONNEL</small><strong data-i18n="documentsCharacter">인물 기록</strong><span>JIN SEOHA / SEO DOYUN</span><b class="doc-stamp">CONFIDENTIAL</b></button>
+<button class="doc-paper" data-doc="location"><small>FILE NO. 002 — LOCATION</small><strong data-i18n="documentsLocation">장소 기록</strong><span>KOWLOON WALLED CITY</span><b class="doc-stamp">ARCHIVE</b></button>
+<button class="doc-paper" data-doc="incident"><small>FILE NO. 003 — INCIDENT</small><strong data-i18n="documentsIncident">사건 보고서</strong><span>FIRST CONTACT</span><b class="doc-stamp">RESTRICTED</b></button>
+<button class="doc-paper" data-doc="relationship"><small>FILE NO. 004 — PRIVATE</small><strong data-i18n="documentsRelationship">관계 기록</strong><span>CONNECTION LOG</span><b class="doc-stamp">PRIVATE</b></button>
+</div></section>
+<section><h2 class="doc-section-title" data-i18n="documentsDigitalTitle">DIGITAL INDEX · 단말기 검색</h2><div class="doc-terminal"><div class="terminal-bar"><i></i><i></i><i></i><span>KWC ARCHIVE TERMINAL / 1999</span></div><div class="terminal-screen"><div class="muted">&gt; DIRECTORY / INDEX</div><div>4 RECORDS FOUND</div>
+<button class="terminal-row" data-doc="character"><span>01_PERSONNEL.DAT</span><span>OPEN ↗</span></button><button class="terminal-row" data-doc="location"><span>02_LOCATION.DAT</span><span>OPEN ↗</span></button><button class="terminal-row" data-doc="incident"><span>03_INCIDENT.LOG</span><span>OPEN ↗</span></button><button class="terminal-row" data-doc="relationship"><span>04_CONNECTION.TXT</span><span>OPEN ↗</span></button><div class="muted" style="margin-top:15px">&gt; SELECT A FILE TO VIEW DETAILS _</div></div></div></section></div></main>
+<footer class="footer"><span>徐書 — A STORY WRITTEN SLOWLY</span><span>DOCUMENTS · RESTRICTED ARCHIVE</span></footer></div>
+<div class="doc-modal" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docTitle"><button class="doc-close" id="docClose">CLOSE ×</button><article class="doc-sheet"><span class="doc-stamp">CONFIDENTIAL</span><div class="file-id" id="docNumber">FILE NO. 001</div><h2 id="docTitle">PERSONNEL FILE</h2><p id="docBody"></p></article></div>
+<script>
+(function(){const data={
+character:{no:"FILE NO. 001 · PERSONNEL",title:"PERSONNEL FILE",body:"JIN SEOHA\n의사 자격을 박탈당한 뒤 구룡성채로 들어와 불법 의원을 차렸다. 약품과 의료 물품을 조달할 연락책으로 서도윤을 소개받았다.\n\nSEO DOYUN\n서하에게 약품과 물품을 조달해주는 연락책. 첫 만남에서 서하가 나이를 물으며 미성년자로 오해한 일이 두 사람 사이의 반복되는 농담으로 남았다."},
+location:{no:"FILE NO. 002 · LOCATION",title:"LOCATION RECORD",body:"KOWLOON WALLED CITY\n서하가 외부인으로 새롭게 들어와 불법 의원을 차린 장소. 이 기록실은 주요 장소와 공간에 관한 자료를 모아두는 색인으로 사용된다."},
+incident:{no:"FILE NO. 003 · INCIDENT",title:"FIRST CONTACT REPORT",body:"RELATED PERSONS: JIN SEOHA / SEO DOYUN\n서하는 불법 의원 운영에 필요한 약품 조달을 위해 연락책을 소개받았다. 첫 대면에서 서하는 도윤의 나이가 어려 보인다며 나이를 물었고, 대답을 망설이는 도윤에게 미성년자냐고 되물었다. 도윤은 성인이라고 답했다."},
+relationship:{no:"FILE NO. 004 · PRIVATE",title:"CONNECTION LOG",body:"서하는 구룡성채에 아는 사람이 거의 없어 도윤의 도움을 자주 받았다. 술을 마시러 나갈 때도 도윤을 자주 불러냈다. 서하는 도윤을 미성년자로 알고 있어 가게 주인이 술을 권하면 대신 거절하거나 한 잔만 허락하기도 했다. 도윤은 이미 성인이며, 이 오해를 장난스럽게 받아친다."}
+};const modal=document.getElementById('docModal'),title=document.getElementById('docTitle'),body=document.getElementById('docBody'),number=document.getElementById('docNumber'),close=document.getElementById('docClose');let last=null;
+document.querySelectorAll('[data-doc]').forEach(el=>el.addEventListener('click',()=>{const d=data[el.dataset.doc];if(!d)return;last=el;number.textContent=d.no;title.textContent=d.title;body.textContent=d.body;modal.classList.add('open');document.body.style.overflow='hidden';close.focus();}));
+function shut(){modal.classList.remove('open');document.body.style.overflow='';last?.focus();}close.addEventListener('click',shut);modal.addEventListener('click',e=>{if(e.target===modal)shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))shut()});})();
+</script><script>
+(function(){
+ const toggle=document.getElementById('menuToggle'), panel=document.getElementById('nightMenu'), backdrop=document.getElementById('menuBackdrop'), close=document.getElementById('menuClose');
+ if(!toggle||!panel||!backdrop)return;
+ function openMenu(){panel.classList.add('is-open');backdrop.hidden=false;requestAnimationFrame(()=>backdrop.classList.add('is-visible'));panel.setAttribute('aria-hidden','false');toggle.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');close.focus();}
+ function closeMenu(){panel.classList.remove('is-open');backdrop.classList.remove('is-visible');panel.setAttribute('aria-hidden','true');toggle.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');setTimeout(()=>{backdrop.hidden=true;},260);toggle.focus();}
+ toggle.addEventListener('click',openMenu);close.addEventListener('click',closeMenu);backdrop.addEventListener('click',closeMenu);
+ panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open'))closeMenu();});
+})();
+</script>
+</body></html>
