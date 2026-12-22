@@ -9,7 +9,7 @@
 <script defer src="/language.js?v=4"></script>
 <style>
 .doyun-hero{min-height:76svh;position:relative;display:flex;align-items:end;padding:110px 8vw 72px;overflow:hidden;background:#111}
-.doyun-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,8,.9),rgba(7,9,8,.42) 55%,rgba(7,9,8,.12)),linear-gradient(0deg,#090a0a 0%,transparent 55%),url("./profile-basic.png") center 32%/cover no-repeat;filter:saturate(.72)}
+.doyun-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,8,.9),rgba(7,9,8,.42) 55%,rgba(7,9,8,.12)),linear-gradient(0deg,#090a0a 0%,transparent 55%),url("./cover.jpg") center 6%/cover no-repeat;filter:saturate(.72)}
 .doyun-title{position:relative;z-index:1;max-width:760px}
 .doyun-title h1{font-size:clamp(52px,9vw,112px);font-weight:400;letter-spacing:.06em;margin:16px 0 4px}
 .doyun-title .hanja{display:block;font-size:clamp(17px,2vw,24px);letter-spacing:.42em;color:#d0bda9}
@@ -31,7 +31,7 @@
 .doyun-gallery-grid figure:hover img{transform:scale(1.035);filter:saturate(1)}
 .doyun-gallery-grid figcaption{padding:10px 12px;font:10px 'DM Mono',monospace;letter-spacing:.12em;color:#a69b8f}
 .doyun-footer-note{max-width:1180px;margin:0 auto;padding:0 7vw 70px;color:#827b72;font:10px 'DM Mono',monospace;letter-spacing:.16em}
-@media(max-width:760px){.doyun-hero{min-height:66svh;padding:100px 7vw 52px}.doyun-hero:before{background-position:58% center}.doyun-body{grid-template-columns:1fr;padding-top:58px;gap:38px}.doyun-side{max-width:440px}.doyun-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.doyun-gallery{padding-bottom:70px}}
+@media(max-width:760px){.doyun-hero{min-height:66svh;padding:100px 7vw 52px}.doyun-hero:before{background-position:72% center}.doyun-body{grid-template-columns:1fr;padding-top:58px;gap:38px}.doyun-side{max-width:440px}.doyun-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.doyun-gallery{padding-bottom:70px}}
 
 .prompt-archive{max-width:1180px;margin:0 auto;padding:0 7vw 105px}
 .prompt-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
@@ -93,6 +93,7 @@
 <main>
  <section class="doyun-body">
   <div class="doyun-copy">
+   <!--
    <div class="eyebrow">PERSONAL LOG</div>
    <h2>처음 눈에 밟힌 사람</h2>
    <p>관리하는 거리에서 처음 본 낯선 얼굴. 무심히 지나치려 했지만, 이상하게도 시선이 오래 머물렀다. 이름도, 어디서 왔는지도 모르는 사람을 두고 자꾸만 궁금해지는 밤들이 이어졌다.
@@ -106,6 +107,7 @@
     <div class="eyebrow">RECORD 02 · THE CLINIC</div>
     <p>결국 다친 몸을 이끌고 그 진료소의 문을 열었다. 그날 이후로, 그곳을 찾는 일이 조금씩 익숙해졌다.</p>
    </div>
+   -->
   </div>
   <aside class="doyun-side">
    <img src="./idphoto.png" alt="서도윤 증명사진">
@@ -133,7 +135,7 @@
    <div><div class="eyebrow">PROMPT ARCHIVE · COPY & USE</div><h2 id="doyun-prompt-title">서도윤의 프롬프트</h2></div>
    <span class="eyebrow">SEO DOYUN · 03 FILES</span>
   </div>
-  <p class="prompt-intro">기본 외형 프롬프트 하나와 의상 프롬프트 두 가지를 보관합니다. 프롬프트 내용은 추후 전달받은 내용으로 업데이트할 예정입니다.</p>
+  <p class="prompt-intro">기본 외형 프롬프트와 의상 프롬프트를 보관합니다. 프롬프트 내용은 추후 업데이트 됩니다.</p>
   <div class="prompt-grid">
    <article class="prompt-card"><div class="prompt-card-top"><div><span class="prompt-index">01 / APPEARANCE</span><h3>외형 프롬프트</h3></div><span class="prompt-type">FIXED LOOK</span></div><textarea id="doyun-appearance" rows="3" spellcheck="false" readonly tabindex="-1" aria-label="아직 작성된 프롬프트가 없습니다.">아직 작성된 내용이 없습니다.</textarea><button class="prompt-copy" type="button" data-copy-target="doyun-appearance">COPY PROMPT ↗</button></article>
    <article class="prompt-card"><div class="prompt-card-top"><div><span class="prompt-index">02 / OUTFIT</span><h3>의상 프롬프트 01</h3></div><span class="prompt-type">OUTFIT A</span></div><textarea id="doyun-outfit-1" rows="3" spellcheck="false" readonly tabindex="-1" aria-label="아직 작성된 프롬프트가 없습니다.">아직 작성된 내용이 없습니다.</textarea><button class="prompt-copy" type="button" data-copy-target="doyun-outfit-1">COPY PROMPT ↗</button></article>
